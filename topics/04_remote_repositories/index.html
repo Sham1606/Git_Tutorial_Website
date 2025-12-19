@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Remote Repositories</title>
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
+
+  <style>
+    body {
+      display: flex;
+      margin: 0;
+      background: #0f0f0f !important;
+      color: #e5e5e5;
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.6;
+    }
+
+    /* Sidebar Placeholder */
+    #sidebar {
+      width: 260px;
+      min-height: 100vh;
+      border-right: 1px solid #333333;
+      background-color: #1a1a1a;
+    }
+
+    /* Layout */
+    .main-content {
+      flex: 1;
+      padding: 3rem;
+      max-width: 1000px;
+      margin: 0 auto;
+      overflow-y: auto;
+    }
+
+    /* Typography */
+        /* Typography */
+    .text-primary {
+      color: #ff8c00 !important;
+      font-weight: 700;
+    }
+
+    h2.text-primary {
+      color: #ff8c00 !important;
+      letter-spacing: -0.5px;
+      margin-bottom: 0.5rem;
+    }
+
+    h4.text-primary {
+      color: #ff8c00 !important;
+      letter-spacing: -0.5px;
+      margin-bottom: 0.5rem;
+    }
+
+    .lead {
+      color: #a0a0a0;
+      font-weight: 400;
+    }
+
+    hr {
+      border-color: #333333;
+      opacity: 1;
+      margin: 2.5rem 0;
+    }
+
+    b, strong {
+      color: #ff8c00;
+    }
+
+    /* Code Blocks */
+    pre {
+      background: #000000 !important;
+      border: 1px solid #333333;
+      color: #fff;
+      border-radius: 8px;
+      padding: 1.25rem;
+      font-size: 0.95rem;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.5);
+      border-left: 4px solid #ff8c00;
+    }
+
+    code {
+      color: #ffb347;
+      font-family: 'JetBrains Mono', 'SFMono-Regular', Consolas, monospace;
+    }
+
+    /* This targets commands inside pre blocks if you use the class */
+    .cmd {
+      color: #38bdf8 !important;
+      font-weight: 600;
+    }
+
+    /* Inline code for text (like file names or URLs) */
+    p code, li code {
+      background: #252525;
+      color: #ffb347;
+      padding: 2px 6px;
+      border-radius: 4px;
+      border: 1px solid #444;
+    }
+
+    /* List Items */
+     ul {
+      padding-left: 1.2rem;
+      color: #e5e5e5;
+    }
+
+    ul li {
+      margin-bottom: 0.75rem;
+      color: #e5e5e5;
+    }
+    p{
+      line-height: 1.6;
+      color: #e5e5e5;
+    }
+
+
+    /* Navigation Buttons */
+    .btn-outline-dark {
+      color: #ff8c00;
+      border-color: #ff8c00;
+      background: transparent;
+      padding: 0.6rem 1.5rem;
+      font-weight: 600;
+      transition: all 0.2s ease-in-out;
+    }
+
+    .btn-outline-dark:hover {
+      background-color: #ff8c00;
+      border-color: #ff8c00;
+      color: #000;
+      transform: translateY(-2px);
+    }
+
+    /* Scrollbar */
+    ::-webkit-scrollbar { width: 8px; }
+    ::-webkit-scrollbar-track { background: #0f0f0f; }
+    ::-webkit-scrollbar-thumb { background: #333; border-radius: 4px; }
+    ::-webkit-scrollbar-thumb:hover { background: #ff8c00; }
+  </style>
+</head>
+
+<body>
+
+  <div id="sidebar"></div>
+
+  <div class="main-content">
+    <h2 class="text-primary">Module 4 — Remote Repositories</h2>
+    <p class="lead">Learn how to connect your local Git repository to GitHub, push code, pull updates, and manage remotes — essential for real collaboration.</p>
+    <hr>
+
+    <h4 class="text-primary">1. What is a Remote?</h4>
+    <p>A remote is a version of your repository stored online, typically on <b>GitHub, GitLab, or Bitbucket</b>. It allows multiple developers to sync their work to a central location.</p>
+
+    <hr>
+
+    <h4 class="text-primary">2. Viewing Remote Repositories</h4>
+    <pre><code>git remote -v</code></pre>
+    <p><strong>Output:</strong> Displays the URLs that Git has stored for reading and writing.</p>
+    <pre><code>origin  https://github.com/user/project.git (fetch)
+origin  https://github.com/user/project.git (push)</code></pre>
+
+    <hr>
+
+    <h4 class="text-primary">3. Adding a Remote</h4>
+    <p>Link your local repository to a new empty GitHub repository:</p>
+    <pre><code>git remote add origin https://github.com/user/project.git</code></pre>
+
+    <hr>
+
+    <h4 class="text-primary">4. Pushing Code to Remote</h4>
+    <pre><code>git push -u origin main</code></pre>
+    <p>The <code>-u</code> (upstream) flag links your local branch to the remote branch, allowing you to simply use <code>git push</code> in the future.</p>
+
+    <hr>
+
+    <h4 class="text-primary">5. Pulling Latest Changes</h4>
+    <p>Get the latest updates from your team and merge them into your local work:</p>
+    <pre><code>git pull origin main</code></pre>
+
+    <hr>
+
+    <h4 class="text-primary">6. Cloning a Remote Repository</h4>
+    <p>Download an existing project from GitHub to your computer:</p>
+    <pre><code>git clone https://github.com/user/project.git</code></pre>
+
+    <hr>
+
+    <h4 class="text-primary">7. Changing Remote URL</h4>
+    <pre><code>git remote set-url origin https://github.com/NEW/project.git</code></pre>
+
+    <hr>
+
+    <h4 class="text-primary">8. Removing a Remote</h4>
+    <pre><code>git remote remove origin</code></pre>
+
+    <hr>
+
+    <h4 class="text-primary">9. Fetch vs Pull</h4>
+    <ul>
+      <li><b>git fetch</b> → Downloads the data from the remote, but <b>does not</b> merge it into your files. It’s a "safe" way to see what others have done.</li>
+      <li><b>git pull</b> → A combination of <code>fetch</code> and <code>merge</code>. It downloads and immediately updates your local code.</li>
+    </ul>
+
+    <hr>
+
+    <h4 class="text-primary">10. Tracking Branches</h4>
+    <pre><code>git branch -vv</code></pre>
+    <p>Shows which local branches are "ahead" or "behind" their remote counterparts.</p>
+
+    <hr>
+
+    <h4 class="text-primary">11. SSH vs HTTPS (Industry Usage)</h4>
+    <ul>
+      <li><b>HTTPS</b>: Easiest to set up, uses your GitHub username/password (or Personal Access Token).</li>
+      <li><b>SSH</b>: More secure, uses cryptographic keys. This is the standard for professional development environments to avoid typing passwords.</li>
+    </ul>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+  <script>
+    fetch('../../includes/sidebar.html')
+      .then(res => res.text())
+      .then(html => { 
+          if(html) {
+              document.getElementById('sidebar').innerHTML = html; 
+          }
+      })
+      .catch(err => console.warn("Sidebar not found. Check local file path."));
+  </script>
+
+</body>
+</html>

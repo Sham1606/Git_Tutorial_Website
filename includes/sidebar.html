@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Git & GitHub Sidebar</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <style>
+    .sidebar {
+      width: 290px;
+      height: 100vh;
+      background-color: #121212;
+      color: #e2e8f0;
+      padding: 1.5rem 0.75rem;
+      border-right: 1px solid #333333;
+      position: sticky;
+      top: 0;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Header Styling */
+    .sidebar h4 {
+      color: #ff8c00;
+      font-size: 1.1rem;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      font-weight: 700;
+      padding: 0 0.75rem;
+      margin-bottom: 1.5rem;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .sidebar h4::before {
+      content: '';
+      display: inline-block;
+      width: 4px;
+      height: 20px;
+      background: #ff8c00;
+      border-radius: 2px;
+    }
+
+    /* Navigation Menu */
+    .sidebar .nav {
+      flex-direction: column;
+      gap: 0.25rem;
+    }
+
+    .sidebar .nav-item {
+      width: 100%;
+    }
+
+    .sidebar .nav-link {
+      color: #e2e8f0;
+      font-size: 0.92rem;
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      border-radius: 8px;
+      padding: 0.75rem 1rem;
+      transition: all 0.2s ease;
+      background: transparent;
+      border: 1px solid transparent;
+      text-decoration: none;
+    }
+
+    .sidebar .nav-link:hover {
+      background-color: #1a1a1a !important;
+      color: #ff8c00;
+      border-color: rgba(255, 140, 0, 0.2);
+    }
+
+    .sidebar .nav-link span {
+      margin-right: 10px;
+      color: #ff8c00;
+      font-weight: bold;
+      font-size: 0.8rem;
+    }
+
+    /* Footer Link */
+    .back-home {
+      margin-top: auto;
+      border-top: 1px solid #333333;
+      padding-top: 1rem;
+    }
+
+    .back-home .nav-link {
+      color: #ff8c00;
+      justify-content: center;
+      font-size: 0.8rem;
+      opacity: 0.7;
+    }
+
+    /* Scrollbar */
+    .sidebar::-webkit-scrollbar {
+      width: 4px;
+    }
+    .sidebar::-webkit-scrollbar-thumb {
+      background: #333;
+      border-radius: 10px;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="sidebar">
+    <h4>Git & GitHub</h4>
+    
+    <ul class="nav flex-column mb-auto">
+
+      <li class="nav-item">
+        <a class="nav-link" href="/topics/01_introduction_to_git/index.html">
+          <span>01</span> Introduction to Git
+        </a>
+      </li>
+
+      <li class="nav-item">
+        <a class="nav-link" href="/topics/02_basic_git_commands/index.html">
+          <span>02</span> Basic Git Commands
+        </a>
+      </li>
+
+      <li class="nav-item">
+        <a class="nav-link" href="/topics/03_branching_and_merging/index.html">
+          <span>03</span> Branching & Merging
+        </a>
+      </li>
+
+      <li class="nav-item">
+        <a class="nav-link" href="/topics/04_remote_repositories/index.html">
+          <span>04</span> Remote Repositories
+        </a>
+      </li>
+
+      <li class="nav-item">
+        <a class="nav-link" href="/topics/05_github_basics/index.html">
+          <span>05</span> GitHub Basics
+        </a>
+      </li>
+
+      <li class="nav-item">
+        <a class="nav-link" href="/topics/06_advanced_git_features/index.html">
+          <span>06</span> Advanced Git Features
+        </a>
+      </li>
+
+      <li class="nav-item">
+        <a class="nav-link" href="/topics/07_git_workflows/index.html">
+          <span>07</span> Git Workflows
+        </a>
+      </li>
+
+      <li class="nav-item">
+        <a class="nav-link" href="/topics/08_git_hooks/index.html">
+          <span>08</span> Git Hooks
+        </a>
+      </li>
+
+      <li class="nav-item">
+        <a class="nav-link" href="/topics/09_gitlab_github_bitbucket/index.html">
+          <span>09</span> Platform Comparisons
+        </a>
+      </li>
+
+      <li class="nav-item">
+        <a class="nav-link" href="/topics/10_ci/index.html">
+          <span>10</span> Continuous Integration
+        </a>
+      </li>
+
+      <li class="nav-item">
+        <a class="nav-link" href="/topics/11_git_troubleshooting/index.html">
+          <span>11</span> Troubleshooting
+        </a>
+      </li>
+
+    </ul>
+
+    <div class="back-home">
+      <ul class="nav flex-column">
+        <li class="nav-item">
+          <a class="nav-link" href="/index.html">
+            ← Back to Home
+          </a>
+        </li>
+      </ul>
+    </div>
+
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+
+</html>

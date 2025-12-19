@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Introduction to Git</title>
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
+  
+  <style>
+    body {
+      display: flex;
+      margin: 0;
+      background: #0f0f0f !important;
+      color: #e5e5e5;
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    /* Sidebar Placeholder */
+    #sidebar {
+      border-right: 1px solid #333333;
+      background-color: #1a1a1a;
+      min-width: 250px;
+      min-height: 100vh;
+    }
+
+    /* Layout */
+    .main-content {
+      flex: 1;
+      padding: 3rem;
+      max-width: 1000px;
+      margin: 0 auto;
+      overflow-y: auto;
+    }
+    
+   
+    /* Typography */
+    .text-primary {
+      color: #ff8c00 !important;
+      font-weight: 700;
+    }
+
+    h2.text-primary {
+      color: #ff8c00 !important;
+      letter-spacing: -0.5px;
+      margin-bottom: 0.5rem;
+    }
+
+    h4.text-primary {
+      color: #ff8c00 !important;
+      letter-spacing: -0.5px;
+      margin-bottom: 0.5rem;
+    }
+
+    .lead {
+      color: #fff5f5;
+      font-weight: 400;
+    }
+
+    hr {
+      border-color: #333333;
+      opacity: 1;
+      margin: 2rem 0;
+    }
+
+    b, strong {
+      color: #ff8c00;
+    }
+
+    /* Code Blocks */
+    pre {
+      background: #000000 !important;
+      border: 1px solid #333333;
+      color: #ffffff;
+      border-radius: 8px;
+      padding: 1.25rem;
+      font-size: 0.95rem;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.5);
+    }
+
+    code {
+      color: #ffb347; 
+      font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;
+    }
+
+    /* List Items */
+    ul {
+      padding-left: 1.2rem;
+      color: #e5e5e5;
+    }
+
+    ul li {
+      margin-bottom: 0.75rem;
+      color: #e5e5e5;
+    }
+    p{
+      line-height: 1.6;
+      color: #e5e5e5;
+    }
+
+    /* Images */
+    .img-container {
+      border: 1px solid #333333;
+      padding: 20px;
+      background: #111;
+      margin: 1.5rem 0;
+      border-radius: 8px;
+      text-align: center;
+    }
+
+    /* Navigation Buttons */
+    .btn-outline-dark {
+      color: #ff8c00;
+      border-color: #ff8c00;
+      background: transparent;
+      padding: 0.6rem 1.5rem;
+      font-weight: 600;
+      transition: all 0.2s ease-in-out;
+    }
+
+    .btn-outline-dark:hover {
+      background-color: #ff8c00;
+      border-color: #ff8c00;
+      color: #000;
+      transform: translateY(-2px);
+    }
+
+    /* Scrollbar Styling */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0f0f0f;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #333;
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #ff8c00;
+    }
+  </style>
+</head>
+
+<body>
+  <div id="sidebar"></div>
+
+  <div class="main-content">
+    <h2 class="text-primary">Module 1 — Introduction to Git</h2>
+    <p class="lead">Understand what Git is, why companies use it, and the basic structure of a Git repository.</p>
+    <hr>
+
+    <h4 class="text-primary">1. What is Git?</h4>
+    <p>Git is a <b>distributed version control system</b> used to track changes in code and collaborate across teams.</p>
+
+    <ul>
+      <li>Maintains history of every file</li>
+      <li>Allows branching, merging, code review</li>
+      <li>Used by all major software companies</li>
+    </ul>
+
+    <hr>
+    <h4 class="text-primary">2. Why Git? (Industry Use-Cases)</h4>
+    <ul>
+      <li>Tracks progress and changes over time</li>
+      <li>Multiple developers can work on the same project</li>
+      <li>Fix bugs using older versions</li>
+      <li>Deployment pipelines rely on Git</li>
+    </ul>
+
+    <hr>
+    <h4 class="text-primary">3. Installing Git</h4>
+    <p>Download at: <code>https://git-scm.com</code></p>
+    <p>After installation:</p>
+    <pre><code>git --version</code></pre>
+    <p><strong>Output:</strong> <code>git version 2.43.0</code></p>
+
+    <hr>
+    <h4 class="text-primary">4. Initial Git Configuration</h4>
+    <pre><code>git config --global user.name "Your Name"
+git config --global user.email "your@email.com"</code></pre>
+
+    <hr>
+    <h4 class="text-primary">5. Git Repository Structure</h4>
+    <p>Understanding how Git moves data between different states is crucial for mastering the workflow.</p>
+    
+    <ul>
+      <li><b>Working Directory:</b> Your actual files on your disk.</li>
+      <li><b>Staging Area:</b> Files prepared for the next commit.</li>
+      <li><b>Local Repository:</b> Commits stored locally inside the <code>.git/</code> folder.</li>
+      <li><b>Remote Repository:</b> Hosted versions of your project (GitHub / GitLab).</li>
+    </ul>
+
+    <div class="img-container">
+      
+    </div>
+
+    <hr>
+    <h4 class="text-primary">6. Creating Your First Git Repository</h4>
+    <pre><code>mkdir myproject
+cd myproject
+git init</code></pre>
+
+    <p><b>Output:</b> <code>Initialized empty Git repository in .../.git/</code></p>
+
+    <hr>
+    <h4 class="text-primary">7. Making Your First Commit</h4>
+    <pre><code>echo "Hello Git" > hello.txt
+git add hello.txt
+git commit -m "First commit"</code></pre>
+
+    <p><b>Output:</b></p>
+    <pre><code>[master (root-commit) abc1234] First commit
+ 1 file changed, 1 insertion(+)
+ create mode 100644 hello.txt</code></pre>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+  <script>
+    fetch('../../includes/sidebar.html')
+      .then(res => res.text())
+      .then(html => { 
+          if(html) {
+              document.getElementById('sidebar').innerHTML = html; 
+          }
+      })
+      .catch(err => console.warn("Sidebar not found, check path."));
+  </script>
+</body>
+</html>

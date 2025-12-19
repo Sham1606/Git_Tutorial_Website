@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Continuous Integration (CI)</title>
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
+
+  <style>
+    body {
+      display: flex;
+      margin: 0;
+      background: #0f0f0f !important;
+      color: #e5e5e5;
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.6;
+    }
+
+    /* Sidebar Placeholder */
+    #sidebar {
+      width: 260px;
+      min-height: 100vh;
+      border-right: 1px solid #333333;
+      background-color: #1a1a1a;
+    }
+
+    /* Layout */
+    .main-content {
+      flex: 1;
+      padding: 3rem;
+      max-width: 1000px;
+      margin: 0 auto;
+      overflow-y: auto;
+    }
+
+    /* Typography */
+        /* Typography */
+    .text-primary {
+      color: #ff8c00 !important;
+      font-weight: 700;
+    }
+
+    h2.text-primary {
+      color: #ff8c00 !important;
+      letter-spacing: -0.5px;
+      margin-bottom: 0.5rem;
+    }
+
+    h4.text-primary {
+      color: #ff8c00 !important;
+      letter-spacing: -0.5px;
+      margin-bottom: 0.5rem;
+    }
+
+    .lead {
+      color: #a0a0a0;
+      font-weight: 400;
+    }
+
+    h6 {
+      color: #ff8c00;
+      margin-top: 1.25rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      font-size: 0.85rem;
+    }
+
+    hr {
+      border-color: #333333;
+      opacity: 1;
+      margin: 2.5rem 0;
+    }
+
+    b, strong {
+      color: #ff8c00;
+    }
+
+    /* Code Blocks */
+    pre {
+      background: #000000 !important;
+      border: 1px solid #333333;
+      color: #fff;
+      border-radius: 8px;
+      padding: 1.25rem;
+      font-size: 0.95rem;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.5);
+      border-left: 4px solid #ff8c00;
+    }
+
+    code {
+      color: #ffb347;
+      font-family: 'JetBrains Mono', 'SFMono-Regular', Consolas, monospace;
+    }
+
+    /* Inline code */
+    p code, li code {
+      background: #252525;
+      color: #ffb347;
+      padding: 2px 6px;
+      border-radius: 4px;
+      border: 1px solid #444;
+    }
+
+    /* List Items */
+    ul , ol {
+      padding-left: 1.2rem;
+      color: #e5e5e5;
+    }
+
+    ul li , ol li{
+      margin-bottom: 0.75rem;
+      color: #e5e5e5;
+    }
+    p{
+      line-height: 1.6;
+      color: #e5e5e5;
+    }
+
+    /* Navigation Buttons */
+    .btn-outline-dark {
+      color: #ff8c00;
+      border-color: #ff8c00;
+      background: transparent;
+      padding: 0.6rem 1.5rem;
+      font-weight: 600;
+      transition: all 0.2s ease-in-out;
+    }
+
+    .btn-outline-dark:hover {
+      background-color: #ff8c00;
+      border-color: #ff8c00;
+      color: #000;
+      transform: translateY(-2px);
+    }
+
+    /* Scrollbar */
+    ::-webkit-scrollbar { width: 8px; }
+    ::-webkit-scrollbar-track { background: #0f0f0f; }
+    ::-webkit-scrollbar-thumb { background: #333; border-radius: 4px; }
+    ::-webkit-scrollbar-thumb:hover { background: #ff8c00; }
+  </style>
+</head>
+
+<body>
+
+  <div id="sidebar"></div>
+
+  <div class="main-content">
+
+    <h2 class="text-primary">Module 10 — Continuous Integration (CI)</h2>
+    <p class="lead">Learn how automated pipelines build, test, and validate your code every time you push changes.</p>
+    <hr>
+
+    <h4 class="text-primary">1. What is Continuous Integration (CI)?</h4>
+    <p>CI is a development practice where developers integrate code into a shared repository frequently. Each integration is verified by an automated build and automated tests.</p>
+    
+    
+
+[Image of Continuous Integration CI pipeline workflow diagram]
+
+
+    <ul>
+      <li><b>Detect bugs early:</b> Automated tests find issues before they reach production.</li>
+      <li><b>Maintain quality:</b> Enforces style guides and linting automatically.</li>
+      <li><b>Confidence:</b> Knowing the code "works" before it is merged into the main branch.</li>
+    </ul>
+
+    <hr>
+
+    <h4 class="text-primary">2. CI vs. CD</h4>
+    <p>While CI focuses on the build and test phase, Continuous Deployment (CD) focuses on automatically releasing that code to the end users.</p>
+
+    
+
+    <hr>
+
+    <h4 class="text-primary">3. GitHub Actions (The Industry Standard)</h4>
+    <p>GitHub Actions allows you to create custom SDLC workflows directly in your GitHub repository using YAML files.</p>
+
+    <pre><code># Workflows live in .github/workflows/
+name: CI Runner
+
+on: [push, pull_request]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v3
+      - name: Run Linting
+        run: npm run lint
+      - name: Run Unit Tests
+        run: npm test</code></pre>
+
+    <hr>
+
+    <h4 class="text-primary">4. GitLab CI/CD</h4>
+    <p>GitLab pioneered the "All-in-One" CI/CD approach. It uses a single configuration file at the root of your project.</p>
+
+    <pre><code># .gitlab-ci.yml
+stages:
+  - build
+  - test
+
+test_job:
+  stage: test
+  script:
+    - npm install
+    - npm test</code></pre>
+
+    <hr>
+
+    <h4 class="text-primary">5. Common Pipeline Components</h4>
+    <ul>
+      <li><b>Triggers:</b> Events that start the pipeline (e.g., Push, PR, Schedule).</li>
+      <li><b>Runners:</b> The virtual machines or containers where the code is built.</li>
+      <li><b>Artifacts:</b> Files generated by the build (e.g., binaries, zipped logs).</li>
+      <li><b>Secrets:</b> Sensitive data like API keys, stored securely and injected into the pipeline.</li>
+    </ul>
+
+    <hr>
+
+    <h4 class="text-primary">6. Why YAML?</h4>
+    <p>YAML (Yet Another Markup Language) is the standard for CI configuration because it is human-readable and doesn't require complex syntax.</p>
+
+    <pre><code>key: value
+list:
+  - item 1
+  - item 2</code></pre>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+  <script>
+    fetch('../../includes/sidebar.html')
+      .then(res => res.text())
+      .then(html => {
+        if(html) document.getElementById('sidebar').innerHTML = html;
+      })
+      .catch(err => console.warn("Sidebar not found. Check local file path."));
+  </script>
+
+</body>
+</html>

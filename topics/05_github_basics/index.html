@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GitHub Basics</title>
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
+
+  <style>
+    body {
+      display: flex;
+      margin: 0;
+      background: #0f0f0f !important;
+      color: #e5e5e5;
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.6;
+    }
+
+    /* Sidebar Placeholder */
+    #sidebar {
+      width: 260px;
+      min-height: 100vh;
+      border-right: 1px solid #333333;
+      background-color: #1a1a1a;
+    }
+
+    /* Layout */
+    .main-content {
+      flex: 1;
+      padding: 3rem;
+      max-width: 1000px;
+      margin: 0 auto;
+      overflow-y: auto;
+    }
+
+    /* Typography */
+        /* Typography */
+    .text-primary {
+      color: #ff8c00 !important;
+      font-weight: 700;
+    }
+
+    h2.text-primary {
+      color: #ff8c00 !important;
+      letter-spacing: -0.5px;
+      margin-bottom: 0.5rem;
+    }
+
+    h4.text-primary {
+      color: #ff8c00 !important;
+      letter-spacing: -0.5px;
+      margin-bottom: 0.5rem;
+    }
+
+    .lead {
+      color: #a0a0a0;
+      font-weight: 400;
+    }
+
+    hr {
+      border-color: #333333;
+      opacity: 1;
+      margin: 2.5rem 0;
+    }
+
+    b, strong {
+      color: #ff8c00;
+    }
+
+    /* Code Blocks */
+    pre {
+      background: #000000 !important;
+      border: 1px solid #333333;
+      color: #fff;
+      border-radius: 8px;
+      padding: 1.25rem;
+      font-size: 0.95rem;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.5);
+      border-left: 4px solid #ff8c00;
+    }
+
+    code {
+      color: #ffb347;
+      font-family: 'JetBrains Mono', 'SFMono-Regular', Consolas, monospace;
+    }
+
+    /* Inline code */
+    p code, li code {
+      background: #252525;
+      color: #ffb347;
+      padding: 2px 6px;
+      border-radius: 4px;
+      border: 1px solid #444;
+    }
+
+    /* List Items */
+     ul , ol {
+      padding-left: 1.2rem;
+      color: #e5e5e5;
+    }
+
+    ul li , ol li{
+      margin-bottom: 0.75rem;
+      color: #e5e5e5;
+    }
+    p{
+      line-height: 1.6;
+      color: #e5e5e5;
+    }
+
+
+    /* Navigation Buttons */
+    .btn-outline-dark {
+      color: #ff8c00;
+      border-color: #ff8c00;
+      background: transparent;
+      padding: 0.6rem 1.5rem;
+      font-weight: 600;
+      transition: all 0.2s ease-in-out;
+    }
+
+    .btn-outline-dark:hover {
+      background-color: #ff8c00;
+      border-color: #ff8c00;
+      color: #000;
+      transform: translateY(-2px);
+    }
+
+    /* Scrollbar */
+    ::-webkit-scrollbar { width: 8px; }
+    ::-webkit-scrollbar-track { background: #0f0f0f; }
+    ::-webkit-scrollbar-thumb { background: #333; border-radius: 4px; }
+    ::-webkit-scrollbar-thumb:hover { background: #ff8c00; }
+  </style>
+</head>
+
+<body>
+
+  <div id="sidebar"></div>
+
+  <div class="main-content">
+
+    <h2 class="text-primary">Module 5 — GitHub Basics</h2>
+    <p class="lead">Learn how to use GitHub for hosting repositories, collaborating with others, reviewing code, and managing open-source workflows.</p>
+    <hr>
+
+    <h4 class="text-primary">1. What is GitHub?</h4>
+    <p>GitHub is a cloud-based hosting service for Git repositories. While Git is the tool that tracks changes, GitHub is the platform that hosts those changes and facilitates collaboration. It provides:</p>
+    <ul>
+      <li>Remote storage for Git projects</li>
+      <li>Collaboration tools (pull requests, reviews)</li>
+      <li>Issue tracking & project management</li>
+      <li>Open-source contribution system</li>
+    </ul>
+
+    <hr>
+
+    <h4 class="text-primary">2. Creating a GitHub Repository</h4>
+    <p>Steps to create a remote container for your code:</p>
+    <ol>
+      <li>Go to <code>github.com</code></li>
+      <li>Click <b>New Repository</b> (or the "+" icon)</li>
+      <li>Give a name → choose public/private visibility</li>
+      <li>Click <b>Create repository</b></li>
+    </ol>
+
+    <hr>
+
+    <h4 class="text-primary">3. Connecting Local Repo to GitHub</h4>
+    <p>Once your GitHub repo is created, link it to your local machine using the <code>remote</code> command:</p>
+    <pre><code>git remote add origin https://github.com/user/repo.git
+git push -u origin main</code></pre>
+
+    <hr>
+
+    <h4 class="text-primary">4. GitHub Clone</h4>
+    <p>To copy an existing remote repository to your local machine:</p>
+    <pre><code>git clone https://github.com/user/repo.git</code></pre>
+
+    <hr>
+
+    <h4 class="text-primary">5. Forking a Repository</h4>
+    <p>Forking creates a personal copy of someone else's project in your GitHub account. It allows you to freely experiment without affecting the original project. This is the foundation of most open-source contributions.</p>
+
+    <hr>
+
+    <h4 class="text-primary">6. Pull Requests (PR)</h4>
+    <p>A pull request is how you propose changes to a repository. It tells the owner, "I have made these improvements, please review and merge them."</p>
+
+    
+    
+    <ol>
+      <li>Make changes in your specific feature branch</li>
+      <li>Push that branch to GitHub</li>
+      <li>Navigate to the repo on GitHub and click “Compare & Pull Request”</li>
+      <li>Submit the PR with a clear description of your changes</li>
+    </ol>
+
+    <hr>
+
+    <h4 class="text-primary">7. Code Review on GitHub</h4>
+    <ul>
+      <li><b>Comments:</b> Reviewers can leave feedback on specific lines of code.</li>
+      <li><b>Status:</b> Reviewers can Approve, Comment, or Request Changes.</li>
+      <li><b>Merge:</b> Once approved, the PR can be merged into the main branch.</li>
+    </ul>
+
+    <hr>
+
+    <h4 class="text-primary">8. GitHub Issues</h4>
+    <p>Issues are used to track bugs, tasks, and feature requests. They serve as a project management board for the repository.</p>
+
+    <pre><code># Typical GitHub Issue actions:
+- Creating detailed bug reports
+- Assigning tasks to specific developers
+- Adding labels (e.g., "bug", "help wanted")
+- Closing issues via commit messages (e.g., "Closes #12")</code></pre>
+
+    <hr>
+
+    <h4 class="text-primary">9. GitHub Actions (CI/CD)</h4>
+    <p>Automates software workflows directly in your repository. For example, it can run tests automatically every time you push code.</p>
+    <pre><code>.github/workflows/ci.yml</code></pre>
+
+    <hr>
+
+    <h4 class="text-primary">10. GitHub Pages</h4>
+    <p>A simple way to host static websites (HTML/CSS/JS) directly from your repository, often used for documentation or personal portfolios.</p>
+
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    fetch('../../includes/sidebar.html')
+      .then(res => res.text())
+      .then(html => { 
+        if(html) document.getElementById('sidebar').innerHTML = html; 
+      })
+      .catch(err => console.warn("Sidebar not found. Check local file path."));
+  </script>
+
+</body>
+</html>

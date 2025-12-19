@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Advanced Git Features</title>
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
+
+  <style>
+    /* Theme Variables */
+    :root {
+      --bg-deep: #0f0f0f;
+      --bg-surface: #1a1a1a;
+      --brand-orange: #ff8c00;
+      --brand-orange-muted: #cc7000;
+      --text-primary: #e5e5e5;
+      --text-secondary: #a0a0a0;
+      --code-bg: #000000;
+      --border-soft: #333333;
+    }
+
+    body {
+      display: flex;
+      margin: 0;
+      background: #0f0f0f !important;
+      color: var(--text-primary);
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.6;
+    }
+
+    /* Sidebar Placeholder */
+    #sidebar {
+      width: 260px;
+      min-height: 100vh;
+      border-right: 1px solid var(--border-soft);
+      background-color: var(--bg-surface);
+    }
+
+    /* Layout */
+    .main-content {
+      flex: 1;
+      padding: 3rem;
+      max-width: 1000px;
+      margin: 0 auto;
+      overflow-y: auto;
+    }
+
+    /* Typography */
+    /* Typography */
+    .text-primary {
+      color: #ff8c00 !important;
+      font-weight: 700;
+    }
+
+    h2.text-primary {
+      color: #ff8c00 !important;
+      letter-spacing: -0.5px;
+      margin-bottom: 0.5rem;
+    }
+
+    h4.text-primary {
+      color: #ff8c00 !important;
+      letter-spacing: -0.5px;
+      margin-bottom: 0.5rem;
+    }
+
+    .lead {
+      color: var(--text-secondary);
+      font-weight: 400;
+    }
+
+    h6 {
+      color: #cc7000 !important;
+      margin-top: 1rem;
+      font-weight: 600;
+    }
+    
+    hr {
+      border-color: var(--border-soft);
+      opacity: 1;
+      margin: 2.5rem 0;
+    }
+
+    b, strong {
+      color: var(--brand-orange);
+    }
+
+    /* Code Blocks */
+    pre {
+      background: var(--code-bg) !important;
+      border: 1px solid var(--border-soft);
+      color: #fff;
+      border-radius: 8px;
+      padding: 1.25rem;
+      font-size: 0.95rem;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.5);
+      border-left: 4px solid var(--brand-orange);
+    }
+
+    code {
+      color: #ffb347;
+      font-family: 'JetBrains Mono', 'SFMono-Regular', Consolas, monospace;
+    }
+
+    /* Inline code */
+    p code, li code {
+      background: #252525;
+      color: #ffb347;
+      padding: 2px 6px;
+      border-radius: 4px;
+      border: 1px solid #444;
+    }
+    p{
+      line-height: 1.6;
+      color: #e5e5e5;
+    }
+
+    /* Navigation Buttons */
+    .btn-outline-dark {
+      color: var(--brand-orange);
+      border-color: var(--brand-orange);
+      background: transparent;
+      padding: 0.6rem 1.5rem;
+      font-weight: 600;
+      transition: all 0.2s ease-in-out;
+    }
+
+    .btn-outline-dark:hover {
+      background-color: var(--brand-orange);
+      border-color: var(--brand-orange);
+      color: #000;
+      transform: translateY(-2px);
+    }
+
+    /* Scrollbar */
+    ::-webkit-scrollbar { width: 8px; }
+    ::-webkit-scrollbar-track { background: var(--bg-deep); }
+    ::-webkit-scrollbar-thumb { background: #333; border-radius: 4px; }
+    ::-webkit-scrollbar-thumb:hover { background: var(--brand-orange); }
+  </style>
+</head>
+
+<body>
+
+  <div id="sidebar"></div>
+
+  <div class="main-content">
+
+    <h2 class="text-primary">Module 6 — Advanced Git Features</h2>
+    <p class="lead">Work with stashing, tagging, cherry-picking, reflog, resets, and advanced log tools — essential for real-world debugging and version management.</p>
+    <hr>
+
+    <h4 class="text-primary">1. Git Stash</h4>
+    <p>Save uncommitted changes temporarily to a dirty working directory to work on something else.</p>
+    
+    <pre><code>git stash</code></pre>
+
+    <h6>Apply latest stash:</h6>
+    <pre><code>git stash apply</code></pre>
+
+    <h6>List stashes:</h6>
+    <pre><code>git stash list</code></pre>
+
+    <h6>Remove stash:</h6>
+    <pre><code>git stash drop</code></pre>
+
+    <hr>
+
+    <h4 class="text-primary">2. Git Tag</h4>
+    <p>Used for marking specific points in history as being important, typically for release versions like <b>v1.0</b>, <b>v2.0</b>.</p>
+
+    <pre><code>git tag v1.0</code></pre>
+
+    <p>Annotated tag (recommended):</p>
+    <pre><code>git tag -a v1.0 -m "Release version 1.0"</code></pre>
+
+    <p>View tags:</p>
+    <pre><code>git tag</code></pre>
+
+    <hr>
+
+    <h4 class="text-primary">3. Cherry-Picking</h4>
+    <p>Apply the changes introduced by some existing commits from any branch into your current HEAD.</p>
+    
+    <pre><code>git cherry-pick &lt;commit-id&gt;</code></pre>
+
+    <hr>
+
+    <h4 class="text-primary">4. Git Reset (soft / mixed / hard)</h4>
+    <p>Undo changes by moving the current branch tip to a specific commit.</p>
+    
+    
+    <p><b>soft</b> → keep changes staged</p>
+    <pre><code>git reset --soft HEAD~1</code></pre>
+
+    <p><b>mixed</b> (default) → keep files unstaged</p>
+    <pre><code>git reset HEAD~1</code></pre>
+
+    <p><b>hard</b> → delete local changes (cannot be undone easily!)</p>
+    <pre><code>git reset --hard HEAD~1</code></pre>
+
+    <hr>
+
+    <h4 class="text-primary">5. Git Reflog</h4>
+    <p>Shows ALL movements of HEAD — the ultimate "safety net" for recovering lost commits or resets.</p>
+
+    <pre><code>git reflog</code></pre>
+
+    <hr>
+
+    <h4 class="text-primary">6. Git Clean</h4>
+    <p>Remove untracked files from the working tree.</p>
+
+    <pre><code>git clean -f</code></pre>
+
+    <p>Preview what will be deleted (Dry Run):</p>
+    <pre><code>git clean -n</code></pre>
+
+    <hr>
+
+    <h4 class="text-primary">7. Git Grep</h4>
+    <p>Search for strings and patterns inside your repository files efficiently.</p>
+
+    <pre><code>git grep "login"</code></pre>
+
+    <hr>
+
+    <h4 class="text-primary">8. Advanced Git Log</h4>
+    <p>Visualize the commit history with a graph view:</p>
+    
+    <pre><code>git log --oneline --graph --all</code></pre>
+
+    <p>Show patches (actual code changes):</p>
+    <pre><code>git log -p</code></pre>
+
+    <hr>
+
+    <h4 class="text-primary">9. Blame</h4>
+    <p>Annotate each line in a file with information from the commit which last modified the line.</p>
+    <pre><code>git blame file.txt</code></pre>
+
+    <hr>
+
+    <h4 class="text-primary">10. Bisect</h4>
+    <p>Use binary search to find the exact commit that introduced a bug.</p>
+
+    <pre><code>git bisect start
+git bisect bad
+git bisect good &lt;commit-id&gt;</code></pre>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+  <script>
+    fetch('../../includes/sidebar.html')
+      .then(res => res.text())
+      .then(html => { 
+        if(html) document.getElementById('sidebar').innerHTML = html; 
+      })
+      .catch(err => console.warn("Sidebar not found. Check local file path."));
+  </script>
+
+</body>
+</html>

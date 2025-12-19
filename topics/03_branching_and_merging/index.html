@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Branching & Merging</title>
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
+
+  <style>
+    body {
+      display: flex;
+      margin: 0;
+      background: #0f0f0f !important;
+      color: #e5e5e5;
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.6;
+    }
+
+    /* Sidebar Placeholder */
+    #sidebar {
+      width: 260px;
+      min-height: 100vh;
+      border-right: 1px solid #333333;
+      background-color: #1a1a1a;
+    }
+
+    /* Layout */
+    .main-content {
+      flex: 1;
+      padding: 3rem;
+      max-width: 1000px;
+      margin: 0 auto;
+      overflow-y: auto;
+    }
+
+    /* Typography */
+        /* Typography */
+    .text-primary {
+      color: #ff8c00 !important;
+      font-weight: 700;
+    }
+
+    h2.text-primary {
+      color: #ff8c00 !important;
+      letter-spacing: -0.5px;
+      margin-bottom: 0.5rem;
+    }
+
+    h4.text-primary {
+      color: #ff8c00 !important;
+      letter-spacing: -0.5px;
+      margin-bottom: 0.5rem;
+    }
+    .lead {
+      color: #a0a0a0;
+      font-weight: 400;
+    }
+
+    hr {
+      border-color: #333333;
+      opacity: 1;
+      margin: 2.5rem 0;
+    }
+
+    b, strong {
+      color: #ff8c00;
+    }
+
+     ul {
+      padding-left: 1.2rem;
+      color: #e5e5e5;
+    }
+
+    ul li {
+      margin-bottom: 0.75rem;
+      color: #e5e5e5;
+    }
+    p{
+      line-height: 1.6;
+      color: #e5e5e5;
+    }
+
+    /* Code Blocks */
+    pre {
+      background: #000000 !important;
+      border: 1px solid #333333;
+      color: #fff;
+      border-radius: 8px;
+      padding: 1.25rem;
+      font-size: 0.95rem;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.5);
+      border-left: 4px solid #ff8c00;
+    }
+
+    code {
+      color: #ffb347; 
+      font-family: 'JetBrains Mono', 'SFMono-Regular', Consolas, monospace;
+    }
+
+    /* Inline code for text */
+    p code {
+      background: #252525;
+      color: #ffb347;
+      padding: 2px 6px;
+      border-radius: 4px;
+      border: 1px solid #444;
+    }
+
+    /* Navigation Buttons */
+    .btn-outline-dark {
+      color: #ff8c00;
+      border-color: #ff8c00;
+      background: transparent;
+      padding: 0.6rem 1.5rem;
+      font-weight: 600;
+      transition: all 0.2s ease-in-out;
+    }
+
+    .btn-outline-dark:hover {
+      background-color: #ff8c00;
+      border-color: #ff8c00;
+      color: #000;
+      transform: translateY(-2px);
+    }
+
+    /* Scrollbar Styling */
+    ::-webkit-scrollbar { width: 8px; }
+    ::-webkit-scrollbar-track { background: #0f0f0f; }
+    ::-webkit-scrollbar-thumb { background: #333; border-radius: 4px; }
+    ::-webkit-scrollbar-thumb:hover { background: #ff8c00; }
+  </style>
+</head>
+
+<body>
+  <div id="sidebar"></div>
+
+  <div class="main-content">
+    <h2 class="text-primary">Module 3 — Branching & Merging</h2>
+    <p class="lead">Learn how to create branches, switch between them, merge changes, and resolve conflicts — a core part of real-world Git workflows.</p>
+    <hr>
+
+    <h4 class="text-primary">1. What is a Branch?</h4>
+    <p>A branch is a separate line of development. Developers use branches to work independently without affecting the main code.</p>
+    
+    <ul>
+      <li><b>main/master</b> → stable code</li>
+      <li><b>feature branches</b> → new features</li>
+      <li><b>bugfix branches</b> → patching problems</li>
+    </ul>
+
+    <hr>
+
+    <h4 class="text-primary">2. Viewing Existing Branches</h4>
+    <pre><code>git branch</code></pre>
+    <p><strong>Output:</strong></p>
+    <pre><code>* main
+  feature-login</code></pre>
+
+    <hr>
+
+    <h4 class="text-primary">3. Creating a Branch</h4>
+    <pre><code>git branch feature-ui</code></pre>
+
+    <hr>
+
+    <h4 class="text-primary">4. Switching Branches</h4>
+    <pre><code>git switch feature-ui
+# OR
+git checkout feature-ui</code></pre>
+
+    <hr>
+
+    <h4 class="text-primary">5. Create + Switch (Shortcut)</h4>
+    <pre><code>git switch -c feature-api</code></pre>
+
+    <hr>
+
+    <h4 class="text-primary">6. Merging Branches</h4>
+    <p>Merge a feature branch into the main branch:</p>
+    
+    <pre><code>git switch main
+git merge feature-ui</code></pre>
+
+    <p><strong>Possible Output:</strong></p>
+    <pre><code>Updating abc123..def789
+Fast-forward
+ file1.txt | 1 +
+</code></pre>
+
+    <hr>
+
+    <h4 class="text-primary">7. Merge Conflicts</h4>
+    <p>Occurs when two branches edit the same line.</p>
+
+    <p><strong>Conflicted File Example:</strong></p>
+    <pre><code>&lt;&lt;&lt;&lt;&lt;&lt;&lt; HEAD
+print("Hello from main")
+=======
+print("Hello from feature")
+&gt;&gt;&gt;&gt;&gt;&gt;&gt; feature-ui</code></pre>
+
+    <p>Fix manually → then run:</p>
+    <pre><code>git add file.txt
+git commit</code></pre>
+
+    <hr>
+
+    <h4 class="text-primary">8. Rebasing (Alternate to Merge)</h4>
+    
+    <pre><code>git switch feature-ui
+git rebase main</code></pre>
+
+    <p>Rewrites commit history → produces a clean linear tree.</p>
+
+    <hr>
+
+    <h4 class="text-primary">9. Deleting Branches</h4>
+    <pre><code>git branch -d feature-ui        # safe delete
+git branch -D feature-ui        # force delete</code></pre>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+  <script>
+    fetch('../../includes/sidebar.html')
+      .then(res => res.text())
+      .then(html => { 
+        if(html) document.getElementById('sidebar').innerHTML = html; 
+      })
+      .catch(err => console.warn("Sidebar not found. Check local file path."));
+  </script>
+</body>
+</html>

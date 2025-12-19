@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GitHub vs GitLab vs Bitbucket</title>
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
+
+  <style>
+    body {
+      display: flex;
+      margin: 0;
+      background: #0f0f0f !important;
+      color: #e5e5e5;
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.6;
+    }
+
+    /* Sidebar Placeholder */
+    #sidebar {
+      width: 260px;
+      min-height: 100vh;
+      border-right: 1px solid #333333;
+      background-color: #1a1a1a;
+    }
+
+    /* Layout */
+    .main-content {
+      flex: 1;
+      padding: 3rem;
+      max-width: 1000px;
+      margin: 0 auto;
+      overflow-y: auto;
+    }
+
+    /* Typography */
+        /* Typography */
+    .text-primary {
+      color: #ff8c00 !important;
+      font-weight: 700;
+    }
+
+    h2.text-primary {
+      color: #ff8c00 !important;
+      letter-spacing: -0.5px;
+      margin-bottom: 0.5rem;
+    }
+
+    h4.text-primary {
+      color: #ff8c00 !important;
+      letter-spacing: -0.5px;
+      margin-bottom: 0.5rem;
+    }
+
+    .lead {
+      color: #a0a0a0;
+      font-weight: 400;
+    }
+
+    hr {
+      border-color: #333333;
+      opacity: 1;
+      margin: 2.5rem 0;
+    }
+
+    b, strong {
+      color: #ff8c00;
+    }
+
+    /* Table Styling */
+    .table {
+      color: #e5e5e5;
+      border-color: #333333;
+      background-color: #1a1a1a;
+      border-radius: 8px;
+      overflow: hidden;
+      margin: 2rem 0;
+    }
+
+    .table-bordered {
+      border: 1px solid #333333;
+    }
+
+    .table thead {
+      background-color: #252525;
+    }
+
+    .table thead th {
+      color: #ff8c00;
+      border-bottom: 2px solid #ff8c00;
+      text-transform: uppercase;
+      font-size: 0.85rem;
+      letter-spacing: 1px;
+      padding: 1rem;
+    }
+
+    .table tbody td {
+      padding: 1rem;
+      vertical-align: middle;
+      border-color: #333333;
+    }
+
+    /* List Items */
+    ul , ol {
+      padding-left: 1.2rem;
+      color: #e5e5e5;
+    }
+
+    ul li , ol li{
+      margin-bottom: 0.75rem;
+      color: #e5e5e5;
+    }
+    p{
+      line-height: 1.6;
+      color: #e5e5e5;
+    }
+
+    /* Navigation Buttons */
+    .btn-outline-dark {
+      color: #ff8c00;
+      border-color: #ff8c00;
+      background: transparent;
+      padding: 0.6rem 1.5rem;
+      font-weight: 600;
+      transition: all 0.2s ease-in-out;
+    }
+
+    .btn-outline-dark:hover {
+      background-color: #ff8c00;
+      border-color: #ff8c00;
+      color: #000;
+      transform: translateY(-2px);
+    }
+
+    /* Scrollbar */
+    ::-webkit-scrollbar { width: 8px; }
+    ::-webkit-scrollbar-track { background: #0f0f0f; }
+    ::-webkit-scrollbar-thumb { background: #333; border-radius: 4px; }
+    ::-webkit-scrollbar-thumb:hover { background: #ff8c00; }
+  </style>
+</head>
+
+<body>
+
+  <div id="sidebar"></div>
+
+  <div class="main-content">
+    <h2 class="text-primary">Module 9 — GitHub vs GitLab vs Bitbucket</h2>
+    <p class="lead">Understand the differences between the three major Git hosting platforms used in industry.</p>
+    <hr>
+
+    <h4 class="text-primary">1. Overview of Platforms</h4>
+    <p>While all three platforms are built on top of Git, they cater to different sectors of the software development industry.</p>
+
+    
+
+    <ul>
+      <li><b>GitHub</b> → The social network for code. Best for open-source and visibility.</li>
+      <li><b>GitLab</b> → The "All-in-One" DevOps tool. Best for private infrastructure and internal CI/CD.</li>
+      <li><b>Bitbucket</b> → The professional choice for Atlassian users. Best for teams already using Jira.</li>
+    </ul>
+
+    <hr>
+
+    <h4 class="text-primary">2. Comparison Table</h4>
+
+    <div class="table-responsive">
+      <table class="table table-bordered">
+        <thead>
+          <tr>
+            <th>Feature</th>
+            <th>GitHub</th>
+            <th>GitLab</th>
+            <th>Bitbucket</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>User Base</td>
+            <td>Largest global community</td>
+            <td>Popular in enterprises</td>
+            <td>Corporate/Agile teams</td>
+          </tr>
+          <tr>
+            <td>CI/CD</td>
+            <td>GitHub Actions</td>
+            <td>Native Built-in CI/CD</td>
+            <td>Bitbucket Pipelines</td>
+          </tr>
+          <tr>
+            <td>Integration</td>
+            <td>VS Code, Azure, Copilot</td>
+            <td>Kubernetes, Docker</td>
+            <td>Jira, Confluence, Trello</td>
+          </tr>
+          <tr>
+            <td>Hosting</td>
+            <td>Cloud (SaaS)</td>
+            <td>Cloud or Self-Hosted</td>
+            <td>Cloud or Data Center</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <hr>
+
+    <h4 class="text-primary">3. GitHub Highlights</h4>
+    <ul>
+      <li><b>Community:</b> If you want contributors for your project, GitHub is the place to be.</li>
+      <li><b>GitHub Actions:</b> Modern, marketplace-driven automation.</li>
+      <li><b>Portfolio:</b> Your GitHub profile is essentially your digital resume as a developer.</li>
+    </ul>
+
+    <hr>
+
+    <h4 class="text-primary">4. GitLab Highlights</h4>
+    <ul>
+      <li><b>DevOps Integration:</b> Manage code, security, and deployment in one single dashboard.</li>
+      <li><b>Self-Hosting:</b> Companies can run GitLab on their own servers for maximum privacy.</li>
+      <li><b>Security:</b> Advanced static and dynamic security scanning built directly into the pipeline.</li>
+    </ul>
+
+    <hr>
+
+    <h4 class="text-primary">5. Bitbucket Highlights</h4>
+    <ul>
+      <li><b>The Jira Hook:</b> Deepest integration with Jira tickets (see commit status directly in a ticket).</li>
+      <li><b>Granular Permissions:</b> Very detailed access controls for large corporate teams.</li>
+      <li><b>Mercurial Support:</b> Historically supported Mercurial as well as Git (though mostly Git-focused now).</li>
+    </ul>
+
+    <hr>
+
+    <h4 class="text-primary">6. Which One Should You Use?</h4>
+    <ul>
+      <li><b>Choose GitHub:</b> If you are building a personal portfolio or an open-source library.</li>
+      <li><b>Choose GitLab:</b> If your company needs an end-to-end DevOps tool without using third-party integrations.</li>
+      <li><b>Choose Bitbucket:</b> If your daily workflow is managed through the Atlassian ecosystem.</li>
+    </ul>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+  <script>
+    fetch('../../includes/sidebar.html')
+      .then(res => res.text())
+      .then(html => { 
+        if(html) document.getElementById('sidebar').innerHTML = html; 
+      })
+      .catch(err => console.warn("Sidebar not found. Check local path."));
+  </script>
+
+</body>
+</html>

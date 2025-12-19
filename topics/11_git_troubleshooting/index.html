@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Git Troubleshooting & Common Errors</title>
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <style>
+    body {
+      display: flex;
+      margin: 0;
+      background: #0f0f0f !important;
+      color: #e5e5e5;
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.6;
+    }
+
+    /* Sidebar Placeholder */
+    #sidebar {
+      width: 260px;
+      min-height: 100vh;
+      border-right: 1px solid #333333;
+      background-color: #1a1a1a;
+    }
+
+    /* Layout */
+    .main-content {
+      flex: 1;
+      padding: 3rem;
+      max-width: 1000px;
+      margin: 0 auto;
+      overflow-y: auto;
+    }
+
+    /* Typography */
+    .text-primary {
+      color: #ff8c00 !important;
+      font-weight: 700;
+    }
+
+    h2.text-primary {
+      color: #ff8c00 !important;
+      letter-spacing: -0.5px;
+      margin-bottom: 0.5rem;
+    }
+
+    h4.text-primary {
+      color: #ff8c00 !important;
+      letter-spacing: -0.5px;
+      margin-bottom: 0.5rem;
+    }
+    .lead {
+      color: #a0a0a0;
+      font-weight: 400;
+    }
+
+    hr {
+      border-color: #333333;
+      opacity: 1;
+      margin: 2.5rem 0;
+    }
+
+    b, strong {
+      color: #ff8c00;
+    }
+
+    /* Code Blocks */
+    pre {
+      background: #000000 !important;
+      border: 1px solid #333333;
+      color: #fff;
+      border-radius: 8px;
+      padding: 1.25rem;
+      font-size: 0.95rem;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.5);
+      border-left: 4px solid #ff8c00;
+    }
+
+    code {
+      color: #ffb347; 
+      font-family: 'JetBrains Mono', 'SFMono-Regular', Consolas, monospace;
+    }
+
+    /* Inline code for text */
+    p code {
+      background: #252525;
+      color: #ffb347;
+      padding: 2px 6px;
+      border-radius: 4px;
+      border: 1px solid #444;
+    }
+
+    /* Navigation Buttons */
+    .btn-outline-dark {
+      color: #ff8c00;
+      border-color: #ff8c00;
+      background: transparent;
+      padding: 0.6rem 1.5rem;
+      font-weight: 600;
+      transition: all 0.2s ease-in-out;
+    }
+
+    .btn-outline-dark:hover {
+      background-color: #ff8c00;
+      border-color: #ff8c00;
+      color: #000;
+      transform: translateY(-2px);
+    }
+    ul , ol {
+      padding-left: 1.2rem;
+      color: #e5e5e5;
+    }
+
+    ul li , ol li{
+      margin-bottom: 0.75rem;
+      color: #e5e5e5;
+    }
+    p{
+      line-height: 1.6;
+      color: #e5e5e5;
+    }
+    /* Scrollbar Styling */
+    ::-webkit-scrollbar { width: 8px; }
+    ::-webkit-scrollbar-track { background: #0f0f0f; }
+    ::-webkit-scrollbar-thumb { background: #333; border-radius: 4px; }
+    ::-webkit-scrollbar-thumb:hover { background: #ff8c00; }
+  </style>
+</head>
+
+<body>
+
+<div id="sidebar"></div>
+
+<div class="main-content">
+
+  <h2 class="text-primary">Module 11 — Git Troubleshooting & Common Errors</h2>
+  <p class="lead">Fix the most common Git issues that developers face in real projects and coding interviews.</p>
+  <hr>
+
+  <h4 class="text-primary">1. “fatal: not a git repository”</h4>
+  <p>This happens when you run Git commands in a folder that hasn't been initialized. Verify your current path or initialize the repo.</p>
+  <pre><code>cd project/
+git init</code></pre>
+
+  <hr>
+
+  <h4 class="text-primary">2. Fix Merge Conflicts</h4>
+  <p>Conflicts occur when Git can't automatically decide between two sets of changes. You must open the files and choose which code to keep.</p>
+
+  
+
+  <pre><code># edit files manually to resolve conflicts
+git add .
+git commit -m "Resolved conflicts"</code></pre>
+
+  <hr>
+
+  <h4 class="text-primary">3. Recover Deleted Commits (The Safety Net)</h4>
+  <p>If you accidentally did a <code>--hard reset</code> or deleted a branch, Git likely still has the data in its <b>Reflog</b> for a limited time.</p>
+
+  
+
+  <pre><code>git reflog
+git checkout &lt;commit-id&gt;</code></pre>
+
+  <hr>
+
+  <h4 class="text-primary">4. “Permission Denied (publickey)”</h4>
+  <p>This usually means your local machine isn't authenticated with GitHub/GitLab via SSH.</p>
+  <pre><code>ssh-keygen -t rsa -b 4096
+cat ~/.ssh/id_rsa.pub # Copy this to your account settings</code></pre>
+
+  <hr>
+
+  <h4 class="text-primary">5. Undo Last Commit (Mistakes)</h4>
+  <p><b>Just the message:</b> Use <code>amend</code>.</p>
+  <pre><code>git commit --amend -m "Correct message"</code></pre>
+
+  <p><b>The whole commit (Save changes):</b> Use <code>soft reset</code>.</p>
+  <pre><code>git reset --soft HEAD~1</code></pre>
+
+  <p><b>The whole commit (Delete changes):</b> Use <code>hard reset</code>.</p>
+  <pre><code>git reset --hard HEAD~1</code></pre>
+
+  <hr>
+
+  <h4 class="text-primary">6. Fix Rejected Push — “non-fast-forward”</h4>
+  <p>Occurs when the remote branch has commits that your local branch does not have. You must sync before you can push.</p>
+  <pre><code>git pull --rebase origin main
+git push origin main</code></pre>
+
+  <hr>
+
+  <h4 class="text-primary">7. Detached HEAD State</h4>
+  <p>This happens when you checkout a specific commit instead of a branch. To save any work done here, create a new branch immediately.</p>
+  <pre><code>git switch -c recovery-branch</code></pre>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+  fetch('../../includes/sidebar.html')
+    .then(res => res.text())
+    .then(html => { 
+      if(html) document.getElementById('sidebar').innerHTML = html; 
+    })
+    .catch(err => console.warn("Sidebar not found. Check local file path."));
+</script>
+
+</body>
+</html>

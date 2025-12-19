@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Git Workflows</title>
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
+
+  <style>
+    body {
+      display: flex;
+      margin: 0;
+      background: #0f0f0f !important;
+      color: #e5e5e5;
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.6;
+    }
+
+    /* Sidebar Placeholder */
+    #sidebar {
+      width: 260px;
+      min-height: 100vh;
+      border-right: 1px solid #333333;
+      background-color: #1a1a1a;
+    }
+
+    /* Layout */
+    .main-content {
+      flex: 1;
+      padding: 3rem;
+      max-width: 1000px;
+      margin: 0 auto;
+      overflow-y: auto;
+    }
+
+    /* Typography */
+        /* Typography */
+    .text-primary {
+      color: #ff8c00 !important;
+      font-weight: 700;
+    }
+
+    h2.text-primary {
+      color: #ff8c00 !important;
+      letter-spacing: -0.5px;
+      margin-bottom: 0.5rem;
+    }
+
+    h4.text-primary {
+      color: #ff8c00 !important;
+      letter-spacing: -0.5px;
+      margin-bottom: 0.5rem;
+    }
+    .lead {
+      color: #a0a0a0;
+      font-weight: 400;
+    }
+
+    hr {
+      border-color: #333333;
+      opacity: 1;
+      margin: 2.5rem 0;
+    }
+
+    b, strong {
+      color: #ff8c00;
+    }
+
+    /* Code Blocks */
+    pre {
+      background: #000000 !important;
+      border: 1px solid #333333;
+      color: #fff;
+      border-radius: 8px;
+      padding: 1.25rem;
+      font-size: 0.95rem;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.5);
+      border-left: 4px solid #ff8c00;
+    }
+
+    code {
+      color: #ffb347; 
+      font-family: 'JetBrains Mono', 'SFMono-Regular', Consolas, monospace;
+    }
+
+    /* Inline code for text */
+    p code {
+      background: #252525;
+      color: #ffb347;
+      padding: 2px 6px;
+      border-radius: 4px;
+      border: 1px solid #444;
+    }
+
+    /* Navigation Buttons */
+    .btn-outline-dark {
+      color: #ff8c00;
+      border-color: #ff8c00;
+      background: transparent;
+      padding: 0.6rem 1.5rem;
+      font-weight: 600;
+      transition: all 0.2s ease-in-out;
+    }
+
+    .btn-outline-dark:hover {
+      background-color: #ff8c00;
+      border-color: #ff8c00;
+      color: #000;
+      transform: translateY(-2px);
+    }
+    ul , ol {
+      padding-left: 1.2rem;
+      color: #e5e5e5;
+    }
+
+    ul li , ol li{
+      margin-bottom: 0.75rem;
+      color: #e5e5e5;
+    }
+    p{
+      line-height: 1.6;
+      color: #e5e5e5;
+    }
+
+    /* Scrollbar Styling */
+    ::-webkit-scrollbar { width: 8px; }
+    ::-webkit-scrollbar-track { background: #0f0f0f; }
+    ::-webkit-scrollbar-thumb { background: #333; border-radius: 4px; }
+    ::-webkit-scrollbar-thumb:hover { background: #ff8c00; }
+  </style>
+</head>
+
+<body>
+
+  <div id="sidebar"></div>
+
+  <div class="main-content">
+
+    <h2 class="text-primary">Module 7 — Git Workflows</h2>
+    <p class="lead">Understand the industry-standard workflows used by teams for collaboration, releases, and version management.</p>
+    <hr>
+
+    <h4 class="text-primary">1. What is a Git Workflow?</h4>
+    <p>A workflow defines how developers collaborate using branches, Pull Requests, releases, and version management.</p>
+
+    <hr>
+
+    <h4 class="text-primary">2. Centralized Workflow</h4>
+    <p>All developers work directly on <b>main</b>. This is the simplest workflow but can lead to frequent merge conflicts in larger teams.</p>
+    
+    <pre><code>main
+ ↑
+commits from all developers</code></pre>
+    <p><b>Used by:</b> Very small teams.</p>
+
+    <hr>
+
+    <h4 class="text-primary">3. Feature Branch Workflow</h4>
+    <p>Each feature is developed in its own branch → merged via Pull Request. This keeps the main branch clean and stable.</p>
+    
+
+[Image of feature branch git workflow diagram]
+
+    <pre><code>main
+ ├── feature-login
+ ├── feature-ui
+ └── feature-api</code></pre>
+    <p><b>Industry Standard</b> for most companies.</p>
+
+    <hr>
+
+    <h4 class="text-primary">4. Gitflow Workflow</h4>
+    <p>Uses multiple branches for releases and environments to maintain a clean history and stable production.</p>
+    
+    <pre><code>main (production)
+develop (integration)
+feature/*
+release/*
+hotfix/*</code></pre>
+
+    <ul>
+      <li><b>main</b> → stable production code</li>
+      <li><b>develop</b> → staging/integration</li>
+      <li><b>feature/*</b> → new features</li>
+      <li><b>release/*</b> → preparing a release</li>
+      <li><b>hotfix/*</b> → urgent production fixes</li>
+    </ul>
+
+    <p><b>Used by:</b> Medium–large teams, enterprise projects.</p>
+
+    <hr>
+
+    <h4 class="text-primary">5. Forking Workflow</h4>
+    <p>Used in open source contributions where developers do not have direct write access to the main repository.</p>
+    
+    <ul>
+      <li>Developer forks repo</li>
+      <li>Clones fork</li>
+      <li>Creates branch</li>
+      <li>Sends PR to original repo</li>
+    </ul>
+
+    <pre><code>original repo  <--- Pull Request ---  developer fork</code></pre>
+
+    <hr>
+
+    <h4 class="text-primary">6. Trunk-Based Development</h4>
+    <p>Developers merge small, frequent changes into <b>main</b> (no long-lived branches).</p>
+
+    <ul>
+      <li>Requires CI/CD</li>
+      <li>Short-lived branches</li>
+      <li>Popular in DevOps companies</li>
+    </ul>
+
+    <hr>
+
+    <h4 class="text-primary">7. Choosing the Right Workflow (Industry Practical)</h4>
+    <ul>
+      <li><b>Small teams:</b> feature-branch workflow</li>
+      <li><b>Open source:</b> forking workflow</li>
+      <li><b>Enterprise:</b> Gitflow</li>
+      <li><b>DevOps teams:</b> trunk-based</li>
+    </ul>
+
+    <hr>
+
+    <h4 class="text-primary">8. Pull Request Workflow</h4>
+    <p>A standard cycle for getting code reviewed and merged.</p>
+    <ol>
+      <li>Create branch</li>
+      <li>Push branch</li>
+      <li>Open PR</li>
+      <li>Review → Approve → Merge</li>
+    </ol>
+
+    <pre><code>git switch -c feature-ui
+git push -u origin feature-ui
+# Open PR on GitHub</code></pre>
+
+    <hr>
+
+    <h4 class="text-primary">9. Release Workflow (Used in Companies)</h4>
+    <p>Tag versions when releasing to keep track of production builds:</p>
+
+    <pre><code>git tag -a v1.2 -m "Release 1.2"
+git push origin v1.2</code></pre>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    fetch('../../includes/sidebar.html')
+      .then(res => res.text())
+      .then(html => { 
+        if(html) document.getElementById('sidebar').innerHTML = html; 
+      })
+      .catch(err => console.warn("Sidebar not found. Check local file path."));
+  </script>
+
+</body>
+</html>
